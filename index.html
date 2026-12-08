@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#481b30">
+
+  <title>Une histoire, mille souvenirs</title>
+
+  <meta name="description"
+    content="Un espace pour raconter les plus belles histoires et conserver les souvenirs précieux.">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Icônes -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Décoration -->
+  <div class="background-decor" aria-hidden="true">
+    <span class="decor decor-one"></span>
+    <span class="decor decor-two"></span>
+    <span class="decor decor-three"></span>
+  </div>
+
+  <!-- En-tête -->
+  <header class="main-header">
+    <a href="#" class="brand" id="homeButton">
+      <span class="brand-icon">
+        <i class="fa-regular fa-heart"></i>
+      </span>
+      <span>Une histoire, <em>mille souvenirs.</em></span>
+    </a>
+
+    <nav class="main-nav">
+      <button class="nav-button active" id="navStories">
+        <i class="fa-regular fa-bookmark"></i>
+        Mes histoires
+      </button>
+
+      <button class="nav-button" id="navCreate">
+        <i class="fa-solid fa-plus"></i>
+        Créer
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ACCUEIL -->
+    <section id="homeSection" class="page-section active">
+
+      <div class="hero-section">
+        <div class="hero-decoration">✦</div>
+
+        <p class="eyebrow">UN PETIT ESPACE DE BONHEUR</p>
+
+        <h1>
+          Les plus beaux moments<br>
+          méritent de <em>rester.</em>
+        </h1>
+
+        <p class="hero-description">
+          Des histoires, des photos, des mots et des souvenirs
+          que le temps ne pourra pas effacer.
+        </p>
+
+        <button class="primary-button" id="createStoryButton">
+          <i class="fa-solid fa-plus"></i>
+          Créer une histoire
+        </button>
+      </div>
+
+      <!-- Compte à rebours -->
+      <div id="countdownPreview" class="countdown-card hidden">
+        <p class="eyebrow">UN JOUR SPÉCIAL APPROCHE</p>
+        <h2 id="countdownTitle">Bientôt le grand jour</h2>
+
+        <div class="countdown-grid">
+          <div>
+            <strong id="countDays">00</strong>
+            <span>Jours</span>
+          </div>
+          <div>
+            <strong id="countHours">00</strong>
+            <span>Heures</span>
+          </div>
+          <div>
+            <strong id="countMinutes">00</strong>
+            <span>Minutes</span>
+          </div>
+          <div>
+            <strong id="countSeconds">00</strong>
+            <span>Secondes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des histoires -->
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TON PETIT UNIVERS</p>
+          <h2>Mes histoires</h2>
+        </div>
+
+        <span id="storyCount" class="count-label">0 histoire</span>
+      </div>
+
+      <div id="storiesGrid" class="stories-grid">
+        <div class="empty-state" id="emptyStories">
+          <div class="empty-icon">
+            <i class="fa-regular fa-images"></i>
+          </div>
+
+          <h3>Ton premier souvenir commence ici</h3>
+
+          <p>
+            Crée une histoire et rassemble les moments
+            qui comptent vraiment.
+          </p>
+
+          <button class="secondary-button" id="emptyCreateButton">
+            Créer ma première histoire
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CRÉATION D'UNE HISTOIRE -->
+    <section id="createSection" class="page-section hidden">
+
+      <div class="page-heading">
+        <button class="back-button" id="backHomeButton">
+          <i class="fa-solid fa-arrow-left"></i>
+          Retour
+        </button>
+
+        <p class="eyebrow">UNE NOUVELLE AVENTURE</p>
+        <h1>Créons une <em>histoire.</em></h1>
+
+        <p>Chaque détail rendra ce moment unique.</p>
+      </div>
+
+      <form id="storyForm" class="editor-form">
+
+        <div class="form-group">
+          <label for="storyTitle">Titre de l'histoire *</label>
+          <input id="storyTitle" name="title" type="text"
+            placeholder="Ex. : Une journée inoubliable" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipientName">Pour qui ?</label>
+            <input id="recipientName" name="recipient"
+              type="text" placeholder="Prénom du destinataire">
+          </div>
+
+          <div class="form-group">
+            <label for="storyDate">Date de l'événement</label>
+            <input id="storyDate" name="date" type="date">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="storyOccasion">Occasion</label>
+          <select id="storyOccasion" name="occasion">
+            <option value="Anniversaire">Anniversaire</option>
+            <option value="Amitié">Amitié</option>
+            <option value="Amour">Amour</option>
+            <option value="Mariage">Mariage</option>
+            <option value="Famille">Famille</option>
+            <option value="Voyage">Voyage</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="storyIntro">Petit mot d'introduction</label>
+          <textarea id="storyIntro" name="intro" rows="3"
+            placeholder="Quelques mots pour présenter cette histoire..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="letterText">Ta lettre personnelle</label>
+          <textarea id="letterText" name="letter" rows="6"
+            placeholder="Écris ici tout ce que tu aimerais lui dire..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="letterSignature">Ta signature</label>
+          <input id="letterSignature" name="signature"
+            type="text" placeholder="Avec toute mon affection...">
+        </div>
+
+        <div class="form-group">
+          <label for="finalMessage">Message final</label>
+          <textarea id="finalMessage" name="finalMessage" rows="3"
+            placeholder="Un dernier petit message..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="secretCode">Code du message secret</label>
+          <input id="secretCode" name="secretCode"
+            type="text" placeholder="Ex. : 1812">
+        </div>
+
+        <div class="form-group">
+          <label for="secretMessage">Ton message secret</label>
+          <textarea id="secretMessage" name="secretMessage"
+            rows="3" placeholder="Un message rien que pour lui..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="birthdayDate">Date du compte à rebours</label>
+          <input id="birthdayDate" name="birthdayDate" type="datetime-local">
+          <small>Facultatif : pour afficher le compte à rebours.</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-button"
+            id="cancelStoryButton">Annuler</button>
+
+          <button type="submit" class="primary-button">
+            <i class="fa-regular fa-floppy-disk"></i>
+            Enregistrer l'histoire
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- LECTURE D'UNE HISTOIRE -->
+    <section id="readerSection" class="page-section hidden">
+
+      <div class="reader-toolbar">
+        <button class="back-button" id="readerBackButton">
+          <i class="fa-solid fa-arrow-left"></i>
+          Mes histoires
+        </button>
+
+        <div class="toolbar-actions">
+          <button class="icon-button" id="editStoryButton"
+            title="Modifier l'histoire">
+            <i class="fa-regular fa-pen-to-square"></i>
+          </button>
+
+          <button class="icon-button" id="deleteStoryButton"
+            title="Supprimer l'histoire">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compte à rebours dans l'histoire -->
+      <div id="readerCountdown" class="countdown-card hidden">
+        <p class="eyebrow">LE GRAND JOUR APPROCHE</p>
+        <h2 id="readerCountdownTitle"></h2>
+
+        <div class="countdown-grid">
+          <div><strong id="readerDays">00</strong><span>Jours</span></div>
+          <div><strong id="readerHours">00</strong><span>Heures</span></div>
+          <div><strong id="readerMinutes">00</strong><span>Minutes</span></div>
+          <div><strong id="readerSeconds">00</strong><span>Secondes</span></div>
+        </div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="reader-intro">
+        <p class="eyebrow" id="readerOccasion"></p>
+        <h1 id="readerTitle"></h1>
+        <p id="readerRecipient"></p>
+        <p id="readerIntroText"></p>
+      </div>
+
+      <!-- Enveloppe -->
+      <div class="envelope-area" id="envelopeArea">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body"></div>
+
+          <div class="envelope-letter">
+            <i class="fa-regular fa-heart"></i>
+            <span>Pour toi...</span>
+          </div>
+
+          <div class="envelope-seal">♥</div>
+        </div>
+
+        <p class="envelope-instruction">
+          Une lettre t'attend. Clique pour l'ouvrir.
+        </p>
+
+        <button class="primary-button" id="openEnvelopeButton">
+          Ouvrir mon enveloppe
+        </button>
+      </div>
+
+      <!-- Lettre -->
+      <article id="letterSection" class="letter-card hidden">
+        <p class="eyebrow">QUELQUES MOTS POUR TOI</p>
+        <div id="readerLetter" class="letter-content"></div>
+        <p id="readerSignature" class="signature"></p>
+      </article>
+
+      <!-- Souvenirs -->
+      <div class="memories-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NOS PETITS INSTANTS</p>
+            <h2>Nos souvenirs</h2>
+          </div>
+
+          <button class="primary-button" id="addMemoryButton">
+            <i class="fa-solid fa-plus"></i>
+            Ajouter
+          </button>
+        </div>
+
+        <!-- Modes de présentation -->
+        <div class="view-switcher">
+          <button class="view-button active" data-view="grid">
+            <i class="fa-solid fa-grip"></i>
+            Mosaïque
+          </button>
+
+          <button class="view-button" data-view="polaroid">
+            <i class="fa-regular fa-images"></i>
+            Polaroid
+          </button>
+
+          <button class="view-button" data-view="timeline">
+            <i class="fa-solid fa-timeline"></i>
+            Chronologie
+          </button>
+
+          <button class="view-button" data-view="cinema">
+            <i class="fa-solid fa-film"></i>
+            Cinéma
+          </button>
+        </div>
+
+        <div id="memoriesContainer" class="memories-grid"></div>
+
+        <div id="cinemaControls" class="cinema-controls hidden">
+          <button class="icon-button" id="cinemaPrevious">
+            <i class="fa-solid fa-backward"></i>
+          </button>
+
+          <span id="cinemaCounter">0 / 0</span>
+
+          <button class="icon-button" id="cinemaNext">
+            <i class="fa-solid fa-forward"></i>
+          </button>
+
+          <button class="secondary-button" id="cinemaPlayButton">
+            <i class="fa-solid fa-play"></i>
+            Lancer le film
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Message secret -->
+      <section class="secret-section">
+        <div class="secret-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <p class="eyebrow">UN PETIT SECRET</p>
+        <h2>Il y a quelque chose pour toi...</h2>
+
+        <p>Entre le code pour découvrir ton message.</p>
+
+        <form id="secretForm">
+          <input id="secretInput" type="password"
+            placeholder="Ton code secret" autocomplete="off">
+
+          <button class="primary-button" type="submit">
+            Découvrir
+          </button>
+        </form>
+
+        <p id="secretError" class="error-message hidden"></p>
+
+        <div id="secretReveal" class="secret-reveal hidden"></div>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="final-section">
+        <div class="final-stars">✦ ✧ ✦</div>
+
+        <p class="eyebrow">ET CE N'EST PAS TOUT...</p>
+
+        <h2>Les plus beaux souvenirs<br>
+          <em>restent dans le cœur.</em>
+        </h2>
+
+        <p id="readerFinalMessage"></p>
+
+        <button class="primary-button" id="showFinalButton">
+          <i class="fa-regular fa-heart"></i>
+          Une dernière surprise
+        </button>
+
+        <div id="finalReveal" class="final-reveal hidden">
+          <h3>Merci pour tous ces moments.</h3>
+          <p>Et pour tous ceux qui restent à écrire...</p>
+        </div>
+      </section>
+
+      <!-- Générique -->
+      <section id="creditsSection" class="credits-section hidden">
+        <p class="eyebrow">FIN DE CETTE HISTOIRE</p>
+        <h2>À suivre...</h2>
+        <p>Créé avec amour, pour ne jamais oublier.</p>
+      </section>
+
+      <!-- Export -->
+      <div class="export-section">
+        <p class="eyebrow">À GARDER POUR TOUJOURS</p>
+        <h2>Prêt à partager cette histoire ?</h2>
+
+        <p>
+          Crée un lien privé à transmettre : la personne ouvrira directement cette histoire.
+        </p>
+
+        <button class="primary-button" id="exportHtmlButton">
+          <i class="fa-solid fa-link"></i>
+          Créer un lien de partage
+        </button>
+
+        <button class="secondary-button" id="exportJsonButton">
+          <i class="fa-solid fa-download"></i>
+          Sauvegarder mes histoires (JSON)
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FENÊTRE : AJOUTER UN SOUVENIR -->
+  <div class="modal hidden" id="memoryModal">
+    <div class="modal-overlay" data-close="memory"></div>
+
+    <div class="modal-content">
+      <button class="modal-close" id="closeMemoryModal"
+        aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="eyebrow">UN INSTANT À CONSERVER</p>
+      <h2 id="memoryModalTitle">Ajouter un souvenir</h2>
+
+      <form id="memoryForm">
+
+        <div class="form-group">
+          <label for="memoryTitle">Titre du souvenir *</label>
+          <input id="memoryTitle" type="text"
+            placeholder="Ex. : Notre première sortie" required>
+        </div>
+
+        <div class="form-group">
+          <label for="memoryDate">Date</label>
+          <input id="memoryDate" type="date">
+        </div>
+
+        <div class="form-group">
+          <label for="memoryDescription">Description</label>
+          <textarea id="memoryDescription" rows="4"
+            placeholder="Raconte ce moment..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="memoryPhoto">Photo du souvenir</label>
+          <input id="memoryPhoto" type="file"
+            accept="image/*">
+
+          <small>Maximum conseillé : 25 Mo par photo.</small>
+
+          <div id="photoPreview" class="photo-preview hidden">
+            <img id="photoPreviewImage" alt="Aperçu de la photo">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-button"
+            id="cancelMemoryButton">Annuler</button>
+
+          <button type="submit" class="primary-button">
+            Enregistrer le souvenir
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div id="toastContainer" class="toast-container"
+    aria-live="polite"></div>
+
+  <!-- Confettis -->
+  <canvas id="confettiCanvas" class="confetti-canvas"
+    aria-hidden="true"></canvas>
+
+  <!-- Pied de page -->
+  <footer class="main-footer">
+    <p>Fait avec <i class="fa-solid fa-heart"></i> et beaucoup de souvenirs.</p>
+    <span>Une histoire, mille souvenirs. ©</span>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
